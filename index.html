@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Fortnite Item Shop — Priority Bundles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0e17;
+      --card-bg: #151b2b;
+      --accent-yellow: #ffde00;
+      --accent-yellow-hover: #ffe84d;
+      --accent-blue: #00d2ff;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(0, 210, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(255, 222, 0, 0.1) 0%, transparent 42%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 16px 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 210, 255, 0.15);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      color: var(--accent-blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
+    h1 {
+      font-family: 'Lilita One', cursive;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.65);
+      margin-bottom: 10px;
+    }
+
+    h1 span { color: var(--accent-yellow); }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .priority-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 222, 0, 0.12);
+      border: 1px solid rgba(255, 222, 0, 0.45);
+      color: var(--accent-yellow);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 760px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid #26314d;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 4px;
+    }
+
+    .search-input:focus { border-color: var(--accent-blue); }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 2px solid #26314d;
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.priority-filter {
+      border-color: rgba(255, 222, 0, 0.5);
+      color: var(--accent-yellow);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #071019;
+    }
+
+    .filter-btn.priority-filter.active,
+    .filter-btn.priority-filter:hover {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: #0b0e17;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .item-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(180deg, #2b354f 0%, #151b2b 100%);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-card.is-bundle { grid-column: 1 / -1; }
+
+    .item-card.is-priority {
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 0 1px rgba(255, 222, 0, 0.4), 0 10px 24px rgba(255, 222, 0, 0.16);
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 14px 30px rgba(255, 222, 0, 0.25);
+    }
+
+    .rarity-legendary { background: radial-gradient(circle at top, #f59e0b, #78350f); }
+    .rarity-epic { background: radial-gradient(circle at top, #a855f7, #4c1d95); }
+    .rarity-rare { background: radial-gradient(circle at top, #3b82f6, #1e3a8a); }
+    .rarity-uncommon { background: radial-gradient(circle at top, #22c55e, #14532d); }
+    .rarity-icon { background: radial-gradient(circle at top, #06b6d4, #164e63); }
+    .rarity-marvel { background: radial-gradient(circle at top, #ef4444, #7f1d1d); }
+
+    .item-rarity-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+
+    .priority-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-yellow);
+      color: #0b0e17;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    .item-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .item-card.is-bundle .item-img-wrap {
+      aspect-ratio: 16 / 9;
+      max-height: 270px;
+      padding: 14px;
+    }
+
+    .item-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+      transition: transform 0.25s ease;
+    }
+
+    .item-card:hover .item-img-wrap img { transform: scale(1.05); }
+
+    .item-info {
+      background: rgba(11, 14, 23, 0.92);
+      padding: 12px;
+      text-align: center;
+      border-top: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .item-card.is-bundle .item-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .item-card.is-bundle .item-text-group { flex: 1; min-width: 0; }
+
+    .item-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-name {
+      font-family: 'Lilita One', cursive;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+
+    .item-card.is-bundle .item-name { font-size: 20px; margin-bottom: 0; }
+
+    .btn-select {
+      width: 100%;
+      background: var(--accent-yellow);
+      color: #0b0e17;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: 'Lilita One', cursive;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #b89f00;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .item-card.is-bundle .btn-select {
+      width: auto;
+      min-width: 125px;
+      padding: 11px 18px;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-select:hover { background: var(--accent-yellow-hover); }
+    .btn-select:active { transform: translateY(2px); box-shadow: 0 1px 0 #b89f00; }
+
+    .loader-wrap {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top-color: var(--accent-yellow);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 15, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #151b2b;
+      border: 3px solid #2d3a59;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 430px;
+      padding: 26px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-item-preview {
+      width: 125px;
+      height: 125px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      padding: 8px;
+      background: radial-gradient(circle, rgba(0,210,255,0.25), rgba(11,14,23,0.9));
+      border: 2px solid var(--accent-blue);
+    }
+
+    .modal-item-preview img { width: 100%; height: 100%; object-fit: contain; }
+
+    .modal-title {
+      font-family: 'Lilita One', cursive;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .modal-bundle-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .input-group { text-align: left; margin-bottom: 16px; }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid #2d3a59;
+      background: #0b0e17;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-group input:focus { border-color: var(--accent-yellow); }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .plat-btn {
+      background: #0b0e17;
+      border: 2px solid #2d3a59;
+      color: #fff;
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .plat-btn.selected {
+      border-color: var(--accent-yellow);
+      background: rgba(255, 222, 0, 0.15);
+      color: var(--accent-yellow);
+    }
+
+    .progress-wrap { display: none; margin-top: 12px; }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #0b0e17;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #2d3a59;
+      margin: 12px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-yellow));
+      transition: width 0.3s ease;
+    }
+
+    .status-text { font-size: 13px; font-weight: 700; color: var(--accent-yellow); }
+    .final-step { display: none; margin-top: 12px; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <header>
+    <div class="badge-live"><span class="dot"></span> Live Fortnite Item Shop Feed</div>
+    <h1>Today's <span>Item Shop</span> & Bundles</h1>
+    <p class="subtitle">Get the latest Fortnite Bundle/Skin items for free and access the Pirate Token Shop</p>
+    <div class="priority-chips">
+      <span class="chip">★ Priority: Drake</span>
+      <span class="chip">★ Priority: Miku</span>
+      <span class="chip">★ Priority: Doki Doki</span>
+      <span class="chip">★ Priority: One Piece</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search skin, bundle, or item..." />
+    <button class="filter-btn priority-filter active" data-type="priority">★ Priority</button>
+    <button class="filter-btn" data-type="all">All Shop</button>
+    <button class="filter-btn" data-type="bundle">Bundles</button>
+    <button class="filter-btn" data-type="outfit">Outfits</button>
+    <button class="filter-btn" data-type="emote">Emotes</button>
+    <button class="filter-btn" data-type="pickaxe">Pickaxes</button>
+  </div>
+
+  <main class="container">
+    <div id="loader" class="loader-wrap">
+      <div class="spinner"></div>
+      <p>Loading live Fortnite Item Shop...</p>
+    </div>
+    <div id="itemsGrid" class="items-grid"></div>
+  </main>
+
+  <div id="claimModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <div class="modal-item-preview">
+        <img id="modalImg" src="" alt="Selected Item" />
+      </div>
+      <h2 class="modal-title" id="modalItemName">Item Name</h2>
+      <div class="modal-bundle-label" id="modalBundleTag"></div>
+      <p class="modal-desc" id="modalItemDesc">Enter your Epic Display Name and select your platform to continue.</p>
+
+      <div id="stepForm">
+        <div class="input-group">
+          <label for="epicUser">Epic Username / ID</label>
+          <input type="text" id="epicUser" placeholder="e.g. Player_FN" />
+        </div>
+
+        <div class="platform-grid">
+          <button type="button" class="plat-btn selected">PC</button>
+          <button type="button" class="plat-btn">PS5</button>
+          <button type="button" class="plat-btn">XBOX</button>
+          <button type="button" class="plat-btn">SWITCH</button>
+        </div>
+
+        <button type="button" class="btn-select" id="startProcessBtn" style="padding: 13px; font-size: 17px;">
+          Continue
+        </button>
+      </div>
+
+      <div id="stepProgress" class="progress-wrap">
+        <p class="status-text" id="statusLabel">Connecting to shop session...</p>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="stepFinal" class="final-step">
+        <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 14px;">
+          <strong id="finalItemTag" style="color: var(--accent-yellow);"></strong> is queued for <strong id="finalUserTag"></strong>. Complete verification below to claim.
+        </p>
+        <button type="button" class="btn-select" id="verifyActionBtn" style="padding: 13px; font-size: 17px;">
+          Verify & Unlock Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
